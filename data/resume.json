@@ -1,0 +1,460 @@
+{
+  "profile": {
+    "name": "Izaan Saleem",
+    "headline": "iOS Developer | Mobile Developer (iOS & React Native)",
+    "valueStatement": "5+ years building banking, investment, community, e-commerce, and on-demand mobile apps in Swift, SwiftUI, UIKit, and React Native.",
+    "avatar": "avatar_iOS.jpeg",
+    "resumeFilename": "Izaan_Saleem_Resume.pdf",
+    "summary": "iOS Developer with 5+ years of experience building mobile apps for banking, investment, community, e-commerce and on-demand services. Skilled in Swift, SwiftUI, UIKit and React Native, with experience in API integration, real-time features, payments, offline storage and app security. Has single-handedly built two freelance apps released on the App Store.",
+    "portfolioSubtitle": "Experience ranging from industrial solutions to real-time consumer apps."
+  },
+  "contact": {
+    "email": "sizaan55@gmail.com",
+    "phone": "+92-336-252-2705",
+    "phoneHref": "+923362522705",
+    "location": "North Karachi, Karachi, Pakistan",
+    "socials": [
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "display": "linkedin.com/in/sizaan5",
+        "url": "https://linkedin.com/in/sizaan5",
+        "icon": "fab fa-linkedin",
+        "showInContact": true,
+        "showInResume": true
+      },
+      {
+        "id": "github",
+        "label": "GitHub",
+        "display": "github.com/sizaan5",
+        "url": "https://github.com/sizaan5",
+        "icon": "fab fa-github",
+        "showInContact": false,
+        "showInResume": true
+      },
+      {
+        "id": "medium",
+        "label": "Medium",
+        "display": "sizaan5.medium.com",
+        "url": "https://sizaan5.medium.com",
+        "icon": "fab fa-medium",
+        "showInContact": false,
+        "showInResume": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "languages",
+      "category": "Languages",
+      "icon": "fas fa-code",
+      "items": [
+        "Swift",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "showInResume": true
+    },
+    {
+      "id": "frameworks",
+      "category": "Frameworks",
+      "icon": "fas fa-layer-group",
+      "items": [
+        "SwiftUI",
+        "UIKit",
+        "React Native"
+      ],
+      "showInResume": true
+    },
+    {
+      "id": "architecture",
+      "category": "Architecture & Concurrency",
+      "icon": "fas fa-cubes",
+      "items": [
+        "MVVM",
+        "MVC",
+        "async/await",
+        "Actors",
+        "Combine"
+      ],
+      "showInResume": true
+    },
+    {
+      "id": "data-networking",
+      "category": "Data & Networking",
+      "icon": "fas fa-network-wired",
+      "items": [
+        "CoreData",
+        "REST APIs",
+        "URLSession",
+        "Alamofire",
+        "Socket.IO",
+        "Multipart Uploads"
+      ],
+      "showInResume": true
+    },
+    {
+      "id": "sdks-vision",
+      "category": "SDKs & Vision",
+      "icon": "fas fa-puzzle-piece",
+      "items": [
+        "Firebase (FCM)",
+        "Google Maps",
+        "MapKit",
+        "Google ML Kit",
+        "Stripe",
+        "PDFKit",
+        "Vision & OCR",
+        "Face, Smile & Eye Blink Detection"
+      ],
+      "showInResume": true
+    },
+    {
+      "id": "voip",
+      "category": "Real-Time & VoIP",
+      "icon": "fas fa-video",
+      "items": [
+        "SIP Signalling",
+        "CallKit",
+        "PushKit"
+      ],
+      "showInResume": true
+    },
+    {
+      "id": "features-security",
+      "category": "Features & Security",
+      "icon": "fas fa-shield-alt",
+      "items": [
+        "Push Notifications",
+        "Deep Linking",
+        "Social Login",
+        "SSL Pinning",
+        "Jailbreak Detection"
+      ],
+      "showInResume": true
+    },
+    {
+      "id": "tools",
+      "category": "Tools",
+      "icon": "fas fa-wrench",
+      "items": [
+        "Xcode",
+        "Git",
+        "Postman",
+        "Jira",
+        "TestFlight",
+        "Antigravity"
+      ],
+      "showInResume": true
+    },
+    {
+      "id": "practices",
+      "category": "Practices",
+      "icon": "fas fa-users",
+      "items": [
+        "Scrum & Agile",
+        "Sprint Planning",
+        "Cross-Team Communication"
+      ],
+      "showInResume": true
+    }
+  ],
+  "experience": [
+    {
+      "id": "m3",
+      "role": "Software Engineer (iOS)",
+      "company": "M3 Technologies Pakistan Pvt. Ltd.",
+      "period": "Sept 2022 — Present",
+      "showInResume": true,
+      "highlights": [
+        {
+          "text": "Developed and maintained banking solutions: BEX-BAFL, Faysal Funds, ABL-AMC, and AKD-IML.",
+          "showInResume": false
+        },
+        {
+          "text": "Took over Atlas Invest, a React Native mutual funds app, delivering features, fixes, and change requests.",
+          "showInResume": false
+        },
+        {
+          "text": "Built Sanjhi Sawari, a real-time carpooling platform with Socket.IO and Google Maps.",
+          "showInResume": false
+        },
+        {
+          "text": "Develop and maintain banking and investment apps using Swift, UIKit, SwiftUI and React Native.",
+          "showInResume": true
+        },
+        {
+          "text": "Integrate RESTful APIs with backend teams and work with UI/UX designers to improve user experience.",
+          "showInResume": true
+        },
+        {
+          "text": "Implemented SSL pinning, deep linking, native VoIP calling, and face and smile detection with Google ML Kit.",
+          "showInResume": true
+        }
+      ]
+    },
+    {
+      "id": "freelance",
+      "role": "iOS Developer (Freelance)",
+      "company": "Independent Consultant",
+      "period": "Aug 2025 — Aug 2026",
+      "showInResume": true,
+      "highlights": [
+        {
+          "text": "Single-handedly built and released two SwiftUI applications on the App Store: North American Imams Fellow and SecoSeals.",
+          "showInResume": false
+        },
+        {
+          "text": "Managed end-to-end development lifecycles, from requirement analysis to App Store submission.",
+          "showInResume": true
+        }
+      ]
+    },
+    {
+      "id": "evolutionwing",
+      "role": "Associate Software Engineer (iOS)",
+      "company": "EvolutionWing",
+      "period": "June 2021 — Aug 2022",
+      "showInResume": true,
+      "highlights": [
+        {
+          "text": "Developed GoGallon & GoGallon Rider (on demand gasoline delivery) and ChefLick (on demand food delivery) with real-time tracking and localized Map SDKs.",
+          "resumeText": "Developed GoGallon & GoGallon Rider (on demand gasoline delivery) with real-time tracking and localized Map SDKs.",
+          "showInResume": true
+        },
+        {
+          "text": "Architected the GoGrubs ecosystem for restaurant management using QR-code order flows.",
+          "showInResume": true
+        },
+        {
+          "text": "Developed Simsar – General Trading, a major vehicle/real estate platform for the Kuwait region.",
+          "showInResume": false
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "naif",
+      "name": "North American Imams Fellow",
+      "employerId": "freelance",
+      "categoryLabel": "Freelance",
+      "period": "Feb 2026 – Aug 2026",
+      "platformLabel": "App Store",
+      "featured": true,
+      "description": "SwiftUI app built single-handedly for Imams in the USA, with networking, job listings, events and a news feed (text, images, videos), Stripe event seat payments, FCM notifications and document uploads.",
+      "url": "https://apps.apple.com/us/app/north-american-imams-fellow/id6761746610",
+      "ctaLabel": "App Store",
+      "ctaIcon": "fab fa-apple",
+      "showInResume": true
+    },
+    {
+      "id": "secoseals",
+      "name": "SecoSeals",
+      "employerId": "freelance",
+      "categoryLabel": "Freelance",
+      "period": "Aug 2025 – Sept 2025",
+      "platformLabel": "App Store",
+      "featured": true,
+      "description": "SwiftUI app built single-handedly for company engineers to browse chemicals and check compatibility, with CoreData offline storage and PDFKit.",
+      "url": "https://apps.apple.com/us/app/seco-seals-inc/id6753812592",
+      "ctaLabel": "App Store",
+      "ctaIcon": "fab fa-apple",
+      "showInResume": true
+    },
+    {
+      "id": "atlas-invest",
+      "name": "Atlas Invest",
+      "employerId": "m3",
+      "categoryLabel": "M3 Technologies",
+      "platformLabel": "App Store",
+      "featured": true,
+      "description": "React Native mutual funds app taken over to deliver features, fixes and change requests.",
+      "url": "https://apps.apple.com/pk/app/atlas-invest/id1434396657",
+      "ctaLabel": "App Store",
+      "ctaIcon": "fab fa-apple",
+      "showInResume": true
+    },
+    {
+      "id": "bex-bafl",
+      "name": "BEX-BAFL",
+      "employerId": "m3",
+      "categoryLabel": "M3 Technologies",
+      "platformLabel": "App Store",
+      "featured": false,
+      "description": "Internal application for Bank Alfalah Ltd. employees for branch health management.",
+      "url": "https://apps.apple.com/pk/app/bex-bafl/id1635137237",
+      "ctaLabel": "App Store",
+      "ctaIcon": "fab fa-apple",
+      "showInResume": true
+    },
+    {
+      "id": "faysal-funds",
+      "name": "Faysal Funds",
+      "employerId": "m3",
+      "categoryLabel": "M3 Technologies",
+      "platformLabel": "App Store",
+      "featured": false,
+      "description": "Mutual fund applications of Faysal Bank Ltd.",
+      "url": "https://apps.apple.com/pk/app/faysal-funds/id1601380758",
+      "ctaLabel": "App Store",
+      "ctaIcon": "fab fa-apple",
+      "showInResume": true
+    },
+    {
+      "id": "abl-funds",
+      "name": "ABL Funds",
+      "employerId": "m3",
+      "categoryLabel": "M3 Technologies",
+      "platformLabel": "App Store",
+      "featured": false,
+      "description": "Mutual fund applications of Allied Bank Ltd.",
+      "url": "https://apps.apple.com/pk/app/abl-funds/id1071609981",
+      "ctaLabel": "App Store",
+      "ctaIcon": "fab fa-apple",
+      "showInResume": true
+    },
+    {
+      "id": "akdiml",
+      "name": "AKDIML",
+      "employerId": "m3",
+      "categoryLabel": "M3 Technologies",
+      "platformLabel": "App Store",
+      "featured": false,
+      "description": "Mutual fund applications of AKD Group.",
+      "url": "https://apps.apple.com/pk/app/akdiml/id6738114412",
+      "ctaLabel": "App Store",
+      "ctaIcon": "fab fa-apple",
+      "showInResume": true
+    },
+    {
+      "id": "sanjhi-sawari",
+      "name": "Sanjhi Sawari",
+      "employerId": "m3",
+      "categoryLabel": "M3 Technologies",
+      "platformLabel": "Demo Video",
+      "featured": false,
+      "description": "A carpooling and ride hailing platform utilizing Socket.IO for real-time ride sharing and live tracking.",
+      "url": "https://photos.app.goo.gl/4EYA5v2SEjZ7hjBo7",
+      "ctaLabel": "Watch Demo",
+      "ctaIcon": "fas fa-play",
+      "showInResume": true
+    },
+    {
+      "id": "faysal-experience",
+      "name": "Faysal Experience",
+      "employerId": "m3",
+      "categoryLabel": "M3 Technologies",
+      "featured": false,
+      "description": "Internal surveys, audits and quality assurance app for Faysal Bank.",
+      "url": "",
+      "showInResume": true
+    },
+    {
+      "id": "ubl-ce",
+      "name": "UBL-CE",
+      "employerId": "m3",
+      "categoryLabel": "M3 Technologies",
+      "featured": false,
+      "description": "Branch-specific customer experience survey app for United Bank Limited.",
+      "url": "",
+      "showInResume": true
+    },
+    {
+      "id": "simsar",
+      "name": "Simsar – General Trading",
+      "employerId": "evolutionwing",
+      "categoryLabel": "EvolutionWing",
+      "platformLabel": "App Store",
+      "featured": false,
+      "description": "A major marketplace for vehicle and real estate trading in Kuwait with English and Arabic language support.",
+      "url": "https://apps.apple.com/pk/app/simsar-general-trading/id6479217337",
+      "ctaLabel": "App Store",
+      "ctaIcon": "fab fa-apple",
+      "showInResume": true
+    },
+    {
+      "id": "cheflick",
+      "name": "ChefLick",
+      "employerId": "evolutionwing",
+      "categoryLabel": "EvolutionWing",
+      "platformLabel": "Demo Video",
+      "featured": false,
+      "description": "A restaurant exploration and food ordering platform with real-time order tracking and Firebase integration.",
+      "url": "https://photos.app.goo.gl/KkWPfiHqL8UhtQq19",
+      "ctaLabel": "Watch Demo",
+      "ctaIcon": "fas fa-play",
+      "showInResume": true
+    }
+  ],
+  "openSource": [
+    {
+      "id": "googlemlkit-facedetection",
+      "name": "Face Detection using GoogleMLKit/FaceDetection",
+      "platformLabel": "GitHub",
+      "categoryLabel": "Open Source",
+      "description": "Research and implementations for Face and Smile detection using GoogleMLKit/FaceDetection.",
+      "url": "https://github.com/sizaan5/GoogleMLKit-FaceDetection",
+      "ctaLabel": "View Source",
+      "ctaIcon": "fab fa-github",
+      "showInResume": true
+    },
+    {
+      "id": "googlemaps-polygon",
+      "name": "GoogleMaps Polygon",
+      "platformLabel": "GitHub",
+      "categoryLabel": "Open Source",
+      "description": "Research and implementations to mark specific areas by drawing polygon on GoogleMaps.",
+      "url": "https://github.com/sizaan5/GoogleMapsPolygon-iOS",
+      "ctaLabel": "View Source",
+      "ctaIcon": "fab fa-github",
+      "showInResume": true
+    }
+  ],
+  "articles": [
+    {
+      "id": "jailbreak-detection",
+      "title": "Jailbreak Detection",
+      "description": "Security patterns for detecting compromised iOS environments.",
+      "url": "https://sizaan5.medium.com/jailbreak-detection-jailbroken-device-detection-ios-swift-42e0f10cab23",
+      "showInResume": true
+    },
+    {
+      "id": "face-detection-article",
+      "title": "Face Detection - GoogleMLKit/FaceDetection",
+      "description": "Using GoogleMLKit for real-time face and smile detection.",
+      "url": "https://sizaan5.medium.com/face-detection-smile-detection-using-googlemlkit-facedetection-ios-swift-6b5b77eeba99",
+      "showInResume": true
+    },
+    {
+      "id": "polygons-googlemaps-article",
+      "title": "Polygons on GoogleMaps",
+      "description": "Advanced Google Maps SDK integration with custom overlays.",
+      "url": "https://medium.com/@sizaan5/create-polygon-on-google-maps-ios-swift-39c317cba968",
+      "showInResume": true
+    }
+  ],
+  "education": [
+    {
+      "id": "bs-cs",
+      "degree": "BS Computer Science",
+      "institution": "Iqra University",
+      "period": "2017 — 2021",
+      "showInResume": true
+    },
+    {
+      "id": "cit",
+      "degree": "Certificate of Information Technology",
+      "institution": "FC Computer Collegiate",
+      "period": "2016",
+      "showInResume": true
+    },
+    {
+      "id": "hifz",
+      "degree": "Certification of Hifz-e-Qur'an",
+      "institution": "Iqra Rouzatul Atfal",
+      "period": "2012",
+      "showInResume": true
+    }
+  ]
+}

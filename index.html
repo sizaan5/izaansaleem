@@ -5,20 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- SEO & Social Sharing -->
-  <title>Izaan Saleem – iOS Developer | Mobile Developer (iOS &amp; React Native)</title>
-  <meta name="description"
-    content="Portfolio of Izaan Saleem, an iOS Developer and Mobile Developer (iOS &amp; React Native) with 5+ years of experience building mobile apps in Swift, SwiftUI, UIKit, and React Native." />
-  <meta name="keywords"
-    content="iOS Developer, Mobile Developer, iOS, React Native, Swift, SwiftUI, UIKit, Izaan Saleem" />
-
-  <!-- Open Graph / LinkedIn -->
+  <!-- SEO & Social Sharing (synced with data/resume.json on load) -->
+  <title>Portfolio</title>
+  <meta name="description" content="Mobile Developer Portfolio" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Izaan Saleem – iOS Developer | Mobile Developer (iOS &amp; React Native)" />
-  <meta property="og:description"
-    content="iOS Developer with 5+ years of experience building mobile apps for banking, investment, community, e-commerce and on-demand services." />
   <meta property="og:image" content="avatar_iOS.jpeg" />
-
   <meta name="color-scheme" content="light dark" />
 
   <!-- Prevent theme flash before CSS loads -->
@@ -37,6 +28,7 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script defer src="js/resume-pdf.js"></script>
   <script defer src="script.js"></script>
 </head>
 
@@ -53,7 +45,7 @@
   <!-- FLOATING LIQUID GLASS NAVBAR -->
   <div class="nav-shell">
     <nav class="nav-bar glass-panel" aria-label="Primary navigation">
-      <a class="nav-brand" href="#top">Izaan Saleem</a>
+      <a class="nav-brand" id="navBrand" href="#top">Portfolio</a>
 
       <ul class="nav-links" id="desktopNav">
         <li><a href="#about">About</a></li>
@@ -90,61 +82,49 @@
     </div>
   </div>
 
+  <noscript>
+    <div class="noscript-banner glass-panel">
+      JavaScript is required to load portfolio content from <code>data/resume.json</code> and generate the resume PDF.
+    </div>
+  </noscript>
+
   <!-- HERO -->
   <header id="top" class="hero">
     <div class="hero-card glass-panel glass-interactive">
       <div class="hero-avatar-frame">
-        <img src="avatar_iOS.jpeg" alt="Izaan Saleem" class="hero-avatar" width="116" height="116" />
+        <img id="heroAvatar" src="avatar_iOS.jpeg" alt="" class="hero-avatar" width="116" height="116" />
       </div>
 
-      <h1>Izaan Saleem</h1>
-      <p class="hero-headline">iOS Developer | Mobile Developer (iOS &amp; React Native)</p>
-      <p class="hero-value">5+ years building banking, investment, community, e-commerce, and on-demand mobile apps in
-        Swift, SwiftUI, UIKit, and React Native.</p>
+      <h1 id="heroName"></h1>
+      <p id="heroHeadline" class="hero-headline"></p>
+      <p id="heroValue" class="hero-value"></p>
 
       <div class="hero-cta">
         <a class="btn btn-primary" href="#portfolio">
           <i class="fas fa-briefcase" aria-hidden="true"></i>
           <span>View Projects</span>
         </a>
-        <a class="btn btn-glass" href="Izaan Saleem.pdf" download>
+        <button type="button" id="downloadResumeBtn" class="btn btn-glass" aria-busy="false">
           <i class="fas fa-download" aria-hidden="true"></i>
           <span>Download Resume</span>
-        </a>
+        </button>
       </div>
 
-      <div class="socials" aria-label="Social links">
-        <a href="https://linkedin.com/in/sizaan5" target="_blank" rel="noopener noreferrer" class="social-btn"
-          aria-label="LinkedIn">
-          <i class="fab fa-linkedin" aria-hidden="true"></i>
-        </a>
-        <a href="https://github.com/sizaan5" target="_blank" rel="noopener noreferrer" class="social-btn"
-          aria-label="GitHub">
-          <i class="fab fa-github" aria-hidden="true"></i>
-        </a>
-        <a href="https://sizaan5.medium.com" target="_blank" rel="noopener noreferrer" class="social-btn"
-          aria-label="Medium">
-          <i class="fab fa-medium" aria-hidden="true"></i>
-        </a>
-        <a href="https://x.com/sizaan55" target="_blank" rel="noopener noreferrer" class="social-btn"
-          aria-label="X (Twitter)">
-          <i class="fab fa-x-twitter" aria-hidden="true"></i>
-        </a>
-      </div>
+      <div id="resumeStatus" class="resume-status" role="status" aria-live="polite" hidden></div>
+
+      <div id="heroSocials" class="socials" aria-label="Social links"></div>
     </div>
   </header>
 
   <main id="main-content" class="container">
+    <div id="loadError" class="data-error glass-panel" role="alert" hidden></div>
 
     <!-- ABOUT -->
     <section id="about" class="section-panel glass-panel reveal">
       <div class="section-heading">
         <h2>About</h2>
       </div>
-      <p class="about-text">iOS Developer with 5+ years of experience building mobile apps for banking, investment,
-        community, e-commerce and on-demand services. Skilled in Swift, SwiftUI, UIKit and React Native, with experience
-        in API integration, real-time features, payments, offline storage and app security. Has single-handedly built
-        two freelance apps released on the App Store.</p>
+      <p id="aboutText" class="about-text"></p>
     </section>
 
     <!-- SKILLS -->
@@ -152,124 +132,7 @@
       <div class="section-heading">
         <h2>Key Competencies</h2>
       </div>
-
-      <div class="skills-grid">
-        <article class="skill-group glass-card glass-interactive">
-          <div class="skill-group-header">
-            <span class="skill-icon" aria-hidden="true"><i class="fas fa-code"></i></span>
-            <h3>Languages</h3>
-          </div>
-          <ul class="chip-list">
-            <li class="chip">Swift</li>
-            <li class="chip">JavaScript</li>
-            <li class="chip">TypeScript</li>
-          </ul>
-        </article>
-
-        <article class="skill-group glass-card glass-interactive">
-          <div class="skill-group-header">
-            <span class="skill-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
-            <h3>Frameworks</h3>
-          </div>
-          <ul class="chip-list">
-            <li class="chip">SwiftUI</li>
-            <li class="chip">UIKit</li>
-            <li class="chip">React Native</li>
-          </ul>
-        </article>
-
-        <article class="skill-group glass-card glass-interactive">
-          <div class="skill-group-header">
-            <span class="skill-icon" aria-hidden="true"><i class="fas fa-cubes"></i></span>
-            <h3>Architecture &amp; Concurrency</h3>
-          </div>
-          <ul class="chip-list">
-            <li class="chip">MVVM</li>
-            <li class="chip">MVC</li>
-            <li class="chip">async/await</li>
-            <li class="chip">Actors</li>
-            <li class="chip">Combine</li>
-            <li class="chip">Publishers</li>
-            <li class="chip">Reactive Pipelines</li>
-          </ul>
-        </article>
-
-        <article class="skill-group glass-card glass-interactive">
-          <div class="skill-group-header">
-            <span class="skill-icon" aria-hidden="true"><i class="fas fa-network-wired"></i></span>
-            <h3>Data &amp; Networking</h3>
-          </div>
-          <ul class="chip-list">
-            <li class="chip">CoreData</li>
-            <li class="chip">REST APIs</li>
-            <li class="chip">URLSession</li>
-            <li class="chip">Alamofire</li>
-            <li class="chip">Socket.IO</li>
-            <li class="chip">Multipart Uploads</li>
-          </ul>
-        </article>
-
-        <article class="skill-group glass-card glass-interactive">
-          <div class="skill-group-header">
-            <span class="skill-icon" aria-hidden="true"><i class="fas fa-puzzle-piece"></i></span>
-            <h3>SDKs &amp; Vision</h3>
-          </div>
-          <ul class="chip-list">
-            <li class="chip">Firebase (FCM)</li>
-            <li class="chip">Google Maps</li>
-            <li class="chip">MapKit</li>
-            <li class="chip">Google ML Kit</li>
-            <li class="chip">Stripe</li>
-            <li class="chip">PDFKit</li>
-            <li class="chip">Vision &amp; OCR</li>
-            <li class="chip">Face, Smile &amp; Eye Blink Detection</li>
-          </ul>
-        </article>
-
-        <article class="skill-group glass-card glass-interactive">
-          <div class="skill-group-header">
-            <span class="skill-icon" aria-hidden="true"><i class="fas fa-video"></i></span>
-            <h3>Real-Time &amp; VoIP</h3>
-          </div>
-          <ul class="chip-list">
-            <li class="chip">SIP Signalling</li>
-            <li class="chip">CallKit</li>
-            <li class="chip">PushKit</li>
-          </ul>
-        </article>
-
-        <article class="skill-group glass-card glass-interactive">
-          <div class="skill-group-header">
-            <span class="skill-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>
-            <h3>Features &amp; Security</h3>
-          </div>
-          <ul class="chip-list">
-            <li class="chip">Push Notifications</li>
-            <li class="chip">Deep Linking</li>
-            <li class="chip">Social Login</li>
-            <li class="chip">SSL Pinning</li>
-            <li class="chip">Jailbreak Detection</li>
-          </ul>
-        </article>
-
-        <article class="skill-group glass-card glass-interactive">
-          <div class="skill-group-header">
-            <span class="skill-icon" aria-hidden="true"><i class="fas fa-wrench"></i></span>
-            <h3>Tools &amp; Workflow</h3>
-          </div>
-          <ul class="chip-list">
-            <li class="chip">Xcode</li>
-            <li class="chip">Git</li>
-            <li class="chip">Postman</li>
-            <li class="chip">Jira</li>
-            <li class="chip">TestFlight</li>
-            <li class="chip">Antigravity</li>
-            <li class="chip">Scrum &amp; Agile</li>
-            <li class="chip">Sprint Planning</li>
-            <li class="chip">Cross-Team Communication</li>
-          </ul>
-        </article>
-      </div>
+      <div id="skillsGrid" class="skills-grid"></div>
     </section>
 
     <!-- EXPERIENCE -->
@@ -277,77 +140,14 @@
       <div class="section-heading">
         <h2>Professional Journey</h2>
       </div>
-
-      <div class="timeline">
-        <!-- Role 1: M3 Tech -->
-        <article class="timeline-item">
-          <div class="timeline-card glass-card glass-interactive">
-            <div class="job-header">
-              <div>
-                <h3>Software Engineer (iOS)</h3>
-                <p class="company">M3 Technologies Pakistan Pvt. Ltd.</p>
-              </div>
-              <span class="date-pill">Sept 2022 — Present</span>
-            </div>
-            <ul class="job-details">
-              <li>Developed and maintained high traffic banking solutions: BEX-BAFL, Faysal Funds, ABL-AMC, and AKD-IML.
-              </li>
-              <li>Took over Atlas Invest, a React Native mutual funds app, delivering features, fixes, and change
-                requests.</li>
-              <li>Built Sanjhi Sawari, a realtime carpooling platform with Socket.IO and Google Maps.</li>
-              <li>Integrated advanced features like SSL Pinning, Deep Linking.</li>
-              <li>Implemented Native VoIP Calling and leveraged GoogleMLKit for Face and Smile detection, while
-                exploring Apple's native AI/ML features.</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Role 2: Freelance -->
-        <article class="timeline-item">
-          <div class="timeline-card glass-card glass-interactive">
-            <div class="job-header">
-              <div>
-                <h3>iOS Developer (Freelance)</h3>
-                <p class="company">Independent Consultant</p>
-              </div>
-              <span class="date-pill">Aug 2025 — Aug 2026</span>
-            </div>
-            <ul class="job-details">
-              <li>Single-handedly built and released two SwiftUI applications on the App Store: North American Imams
-                Fellow and SecoSeals.</li>
-              <li>Managed end-to-end development lifecycles, from requirement analysis to App Store submission.</li>
-              <li>Led a cross-functional team of 4-5 professionals (UI/UX, Backend, Android, and iOS) to deliver
-                comprehensive end-to-end project solutions.</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Role 3: EvolutionWing -->
-        <article class="timeline-item">
-          <div class="timeline-card glass-card glass-interactive">
-            <div class="job-header">
-              <div>
-                <h3>Associate Software Engineer (iOS)</h3>
-                <p class="company">EvolutionWing</p>
-              </div>
-              <span class="date-pill">June 2021 — Aug 2022</span>
-            </div>
-            <ul class="job-details">
-              <li>Developed GoGallon &amp; GoGallon Rider (on demand gasoline delivery) and ChefLick (on demand food
-                delivery) with realtime tracking and localized Map SDKs.</li>
-              <li>Architected the GoGrubs ecosystem for restaurant management using QR-code order flows.</li>
-              <li>Developed Simsar – General Trading, a major vehicle/real estate platform for the Kuwait region.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
+      <div id="experienceTimeline" class="timeline"></div>
     </section>
 
     <!-- PORTFOLIO -->
     <section id="portfolio" class="section-panel glass-panel reveal">
       <div class="section-heading">
         <h2>Portfolio Showcase</h2>
-        <p class="section-subtitle">Experience ranging from industrial solutions to real-time consumer apps.</p>
+        <p id="portfolioSubtitle" class="section-subtitle"></p>
       </div>
 
       <!-- Filter Controls -->
@@ -360,260 +160,19 @@
             aria-pressed="false">EvolutionWing</button>
           <button type="button" class="filter-btn" data-filter="opensource" aria-pressed="false">Open Source</button>
         </div>
-        <p id="filterStatus" class="filter-status" aria-live="polite">Showing 12 projects</p>
+        <p id="filterStatus" class="filter-status" aria-live="polite"></p>
       </div>
 
       <!-- Featured Projects -->
       <div id="featuredGroup" class="project-group">
         <h3 class="group-label">Featured Projects</h3>
-        <ul id="featuredGrid" class="project-grid featured-grid">
-          <!-- NORTH AMERICAN IMAMS FELLOW -->
-          <li data-category="freelance" data-featured="true">
-            <article class="project-card glass-card featured-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill pill-accent">Featured</span>
-                <span class="pill">App Store</span>
-                <span class="pill pill-muted">Freelance · Feb 2026 – Aug 2026</span>
-              </div>
-              <h4>North American Imams Fellow</h4>
-              <p class="card-desc">SwiftUI app built single-handedly for Imams in the USA, with networking, job
-                listings, events and a news feed (text, images, videos), Stripe event seat payments, FCM notifications
-                and document uploads.</p>
-              <div class="project-actions">
-                <a href="https://apps.apple.com/us/app/north-american-imams-fellow/id6761746610" target="_blank"
-                  rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <i class="fab fa-apple" aria-hidden="true"></i>
-                  <span>App Store</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- SECOSEALS -->
-          <li data-category="freelance" data-featured="true">
-            <article class="project-card glass-card featured-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill pill-accent">Featured</span>
-                <span class="pill">App Store</span>
-                <span class="pill pill-muted">Freelance · Aug 2025 – Sept 2025</span>
-              </div>
-              <h4>SecoSeals</h4>
-              <p class="card-desc">SwiftUI app built single-handedly for company engineers to browse chemicals and check
-                compatibility, with CoreData offline storage and PDFKit.</p>
-              <div class="project-actions">
-                <a href="https://apps.apple.com/us/app/seco-seals-inc/id6753812592" target="_blank"
-                  rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <i class="fab fa-apple" aria-hidden="true"></i>
-                  <span>App Store</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- ATLAS INVEST -->
-          <li data-category="m3" data-featured="true">
-            <article class="project-card glass-card featured-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill pill-accent">Featured</span>
-                <span class="pill">App Store</span>
-                <span class="pill pill-muted">M3 Technologies</span>
-              </div>
-              <h4>Atlas Invest</h4>
-              <p class="card-desc">React Native mutual funds app taken over to deliver features, fixes and change
-                requests.</p>
-              <div class="project-actions">
-                <a href="https://apps.apple.com/pk/app/atlas-invest/id1434396657" target="_blank"
-                  rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <i class="fab fa-apple" aria-hidden="true"></i>
-                  <span>App Store</span>
-                </a>
-              </div>
-            </article>
-          </li>
-        </ul>
+        <ul id="featuredGrid" class="project-grid featured-grid"></ul>
       </div>
 
       <!-- More Projects -->
       <div id="moreGroup" class="project-group">
         <h3 class="group-label">More Projects</h3>
-        <ul id="moreGrid" class="project-grid">
-          <!-- BEX-BAFL -->
-          <li data-category="m3">
-            <article class="project-card glass-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill">App Store</span>
-                <span class="pill pill-muted">M3 Technologies</span>
-              </div>
-              <h4>BEX-BAFL</h4>
-              <p class="card-desc">Internal application for Bank Alfalah Ltd. employees for branch health management.
-              </p>
-              <div class="project-actions">
-                <a href="https://apps.apple.com/pk/app/bex-bafl/id1635137237" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-glass btn-sm">
-                  <i class="fab fa-apple" aria-hidden="true"></i>
-                  <span>App Store</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- FAYSAL FUNDS -->
-          <li data-category="m3">
-            <article class="project-card glass-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill">App Store</span>
-                <span class="pill pill-muted">M3 Technologies</span>
-              </div>
-              <h4>Faysal Funds</h4>
-              <p class="card-desc">Mutual fund applications of Faysal Bank Ltd.</p>
-              <div class="project-actions">
-                <a href="https://apps.apple.com/pk/app/faysal-funds/id1601380758" target="_blank"
-                  rel="noopener noreferrer" class="btn btn-glass btn-sm">
-                  <i class="fab fa-apple" aria-hidden="true"></i>
-                  <span>App Store</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- ABL FUNDS -->
-          <li data-category="m3">
-            <article class="project-card glass-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill">App Store</span>
-                <span class="pill pill-muted">M3 Technologies</span>
-              </div>
-              <h4>ABL Funds</h4>
-              <p class="card-desc">Mutual fund applications of Allied Bank Ltd.</p>
-              <div class="project-actions">
-                <a href="https://apps.apple.com/pk/app/abl-funds/id1071609981" target="_blank"
-                  rel="noopener noreferrer" class="btn btn-glass btn-sm">
-                  <i class="fab fa-apple" aria-hidden="true"></i>
-                  <span>App Store</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- AKD IML -->
-          <li data-category="m3">
-            <article class="project-card glass-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill">App Store</span>
-                <span class="pill pill-muted">M3 Technologies</span>
-              </div>
-              <h4>AKDIML</h4>
-              <p class="card-desc">Mutual fund applications of AKD Group.</p>
-              <div class="project-actions">
-                <a href="https://apps.apple.com/pk/app/akdiml/id6738114412" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-glass btn-sm">
-                  <i class="fab fa-apple" aria-hidden="true"></i>
-                  <span>App Store</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- SIMSAR -->
-          <li data-category="evolutionwing">
-            <article class="project-card glass-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill">App Store</span>
-                <span class="pill pill-muted">EvolutionWing</span>
-              </div>
-              <h4>Simsar – General Trading</h4>
-              <p class="card-desc">A major marketplace for vehicle and real estate trading in Kuwait with English and
-                Arabic language support.</p>
-              <div class="project-actions">
-                <a href="https://apps.apple.com/pk/app/simsar-general-trading/id6479217337" target="_blank"
-                  rel="noopener noreferrer" class="btn btn-glass btn-sm">
-                  <i class="fab fa-apple" aria-hidden="true"></i>
-                  <span>App Store</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- SANJHI SAWARI -->
-          <li data-category="m3">
-            <article class="project-card glass-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill">Demo Video</span>
-                <span class="pill pill-muted">M3 Technologies</span>
-              </div>
-              <h4>Sanjhi Sawari</h4>
-              <p class="card-desc">A carpooling and ride hailing platform utilizing Socket.IO for realtime ride sharing
-                and live tracking.</p>
-              <div class="project-actions">
-                <a href="https://photos.app.goo.gl/4EYA5v2SEjZ7hjBo7" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-glass btn-sm">
-                  <i class="fas fa-play" aria-hidden="true"></i>
-                  <span>Watch Demo</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- CHEFLICK -->
-          <li data-category="evolutionwing">
-            <article class="project-card glass-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill">Demo Video</span>
-                <span class="pill pill-muted">EvolutionWing</span>
-              </div>
-              <h4>ChefLick</h4>
-              <p class="card-desc">A restaurant exploration and food ordering platform with realtime order tracking and
-                Firebase integration.</p>
-              <div class="project-actions">
-                <a href="https://photos.app.goo.gl/KkWPfiHqL8UhtQq19" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-glass btn-sm">
-                  <i class="fas fa-play" aria-hidden="true"></i>
-                  <span>Watch Demo</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- OPEN SOURCE: FACE DETECTION -->
-          <li data-category="opensource">
-            <article class="project-card glass-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill">GitHub</span>
-                <span class="pill pill-muted">Open Source</span>
-              </div>
-              <h4>Face Detection using GoogleMLKit/FaceDetection</h4>
-              <p class="card-desc">Research and implementations for Face and Smile detection using
-                GoogleMLKit/FaceDetection.</p>
-              <div class="project-actions">
-                <a href="https://github.com/sizaan5/GoogleMLKit-FaceDetection" target="_blank"
-                  rel="noopener noreferrer" class="btn btn-glass btn-sm">
-                  <i class="fab fa-github" aria-hidden="true"></i>
-                  <span>View Source</span>
-                </a>
-              </div>
-            </article>
-          </li>
-
-          <!-- OPEN SOURCE: GOOGLEMAPS POLYGON -->
-          <li data-category="opensource">
-            <article class="project-card glass-card glass-interactive">
-              <div class="project-tags">
-                <span class="pill">GitHub</span>
-                <span class="pill pill-muted">Open Source</span>
-              </div>
-              <h4>GoogleMaps Polygon</h4>
-              <p class="card-desc">Research and implementations for mark specific area by drawing polygon on
-                GoogleMaps.</p>
-              <div class="project-actions">
-                <a href="https://github.com/sizaan5/GoogleMapsPolygon-iOS" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-glass btn-sm">
-                  <i class="fab fa-github" aria-hidden="true"></i>
-                  <span>View Source</span>
-                </a>
-              </div>
-            </article>
-          </li>
-        </ul>
+        <ul id="moreGrid" class="project-grid"></ul>
       </div>
     </section>
 
@@ -622,44 +181,7 @@
       <div class="section-heading">
         <h2>Education</h2>
       </div>
-
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="timeline-card glass-card glass-interactive">
-            <div class="job-header">
-              <div>
-                <h3>BS Computer Science</h3>
-                <p class="company">Iqra University</p>
-              </div>
-              <span class="date-pill">2017 — 2021</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-card glass-card glass-interactive">
-            <div class="job-header">
-              <div>
-                <h3>Certificate of Information Technology</h3>
-                <p class="company">FC Computer Collegiate</p>
-              </div>
-              <span class="date-pill">2016</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-card glass-card glass-interactive">
-            <div class="job-header">
-              <div>
-                <h3>Certification of Hifz-e-Qur'an</h3>
-                <p class="company">Iqra Rouzatul Atfal</p>
-              </div>
-              <span class="date-pill">2012</span>
-            </div>
-          </div>
-        </article>
-      </div>
+      <div id="educationTimeline" class="timeline"></div>
     </section>
 
     <!-- ARTICLES -->
@@ -667,44 +189,7 @@
       <div class="section-heading">
         <h2>Technical Writing</h2>
       </div>
-
-      <ul class="articles-grid">
-        <li>
-          <a href="https://sizaan5.medium.com/jailbreak-detection-jailbroken-device-detection-ios-swift-42e0f10cab23"
-            target="_blank" rel="noopener noreferrer" class="article-card glass-card glass-interactive">
-            <div class="article-top">
-              <span class="article-icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
-              <i class="fas fa-arrow-up-right-from-square external-cue" aria-hidden="true"></i>
-            </div>
-            <h3>Jailbroken Detection</h3>
-            <p class="card-desc">Security patterns for detecting compromised iOS environments.</p>
-          </a>
-        </li>
-
-        <li>
-          <a href="https://sizaan5.medium.com/face-detection-smile-detection-using-googlemlkit-facedetection-ios-swift-6b5b77eeba99"
-            target="_blank" rel="noopener noreferrer" class="article-card glass-card glass-interactive">
-            <div class="article-top">
-              <span class="article-icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
-              <i class="fas fa-arrow-up-right-from-square external-cue" aria-hidden="true"></i>
-            </div>
-            <h3>Face Detection - GoogleMLKit/FaceDetection</h3>
-            <p class="card-desc">Using GoogleMLKit for real-time face and smile detection.</p>
-          </a>
-        </li>
-
-        <li>
-          <a href="https://medium.com/@sizaan5/create-polygon-on-google-maps-ios-swift-39c317cba968" target="_blank"
-            rel="noopener noreferrer" class="article-card glass-card glass-interactive">
-            <div class="article-top">
-              <span class="article-icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
-              <i class="fas fa-arrow-up-right-from-square external-cue" aria-hidden="true"></i>
-            </div>
-            <h3>Polygons on GoogleMaps</h3>
-            <p class="card-desc">Advanced Google Maps SDK integration with custom overlays.</p>
-          </a>
-        </li>
-      </ul>
+      <ul id="articlesGrid" class="articles-grid"></ul>
     </section>
 
     <!-- CONTACT -->
@@ -712,47 +197,12 @@
       <div class="section-heading">
         <h2>Let's Connect</h2>
       </div>
-
-      <div class="contact-grid">
-        <a href="mailto:sizaan55@gmail.com" class="contact-item glass-card glass-interactive">
-          <span class="contact-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
-          <div>
-            <span class="contact-label">Email</span>
-            <span class="contact-value">sizaan55@gmail.com</span>
-          </div>
-        </a>
-
-        <a href="tel:+923362522705" class="contact-item glass-card glass-interactive">
-          <span class="contact-icon" aria-hidden="true"><i class="fas fa-phone"></i></span>
-          <div>
-            <span class="contact-label">Phone</span>
-            <span class="contact-value">+92-336-252-2705</span>
-          </div>
-        </a>
-
-        <a href="https://linkedin.com/in/sizaan5" target="_blank" rel="noopener noreferrer"
-          class="contact-item glass-card glass-interactive">
-          <span class="contact-icon" aria-hidden="true"><i class="fab fa-linkedin"></i></span>
-          <div>
-            <span class="contact-label">LinkedIn</span>
-            <span class="contact-value">linkedin.com/in/sizaan5</span>
-          </div>
-        </a>
-
-        <div class="contact-item glass-card">
-          <span class="contact-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></span>
-          <div>
-            <span class="contact-label">Location</span>
-            <span class="contact-value">North Karachi, Karachi, Pakistan</span>
-          </div>
-        </div>
-      </div>
+      <div id="contactGrid" class="contact-grid"></div>
     </section>
-
   </main>
 
   <footer class="footer">
-    <p>Izaan Saleem</p>
+    <p id="footerName"></p>
   </footer>
 
   <!-- BACK TO TOP -->
