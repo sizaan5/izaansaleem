@@ -25,8 +25,10 @@ navLinks.forEach((link) => {
     e.preventDefault();
     const target = document.querySelector(link.getAttribute("href"));
     if (target) {
+      const navBar = document.querySelector(".nav-bar");
+      const navOffset = navBar ? navBar.offsetHeight + 16 : 70;
       window.scrollTo({
-        top: target.offsetTop - 70,
+        top: target.offsetTop - navOffset,
         behavior: "smooth",
       });
     }
@@ -74,10 +76,15 @@ window.addEventListener("scroll", () => {
 /* -----------------------------------
    BACK TO TOP BUTTON
 ----------------------------------- */
-const backToTopBtn = document.createElement("button");
-backToTopBtn.className = "back-to-top";
-backToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-document.body.appendChild(backToTopBtn);
+const backToTopBtn =
+  document.getElementById("backToTop") ||
+  (() => {
+    const btn = document.createElement("button");
+    btn.className = "back-to-top";
+    btn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    document.body.appendChild(btn);
+    return btn;
+  })();
 
 window.addEventListener("scroll", () => {
   if (window.scrollY > 300) {
@@ -114,7 +121,7 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.1 }
+  { threshold: 0.01 }
 );
 
 revealElements.forEach((el) => revealObserver.observe(el));
